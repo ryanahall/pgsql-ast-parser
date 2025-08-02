@@ -496,14 +496,14 @@ const visitor = astVisitor<IAstFullVisitor>(m => ({
             visitOrderBy(m, v.orderBy);
         }
         ret.push(') ');
-        if (v.filter) {
-            ret.push('filter (where ');
-            m.expr(v.filter);
-            ret.push(') ');
-        }
         if (v.withinGroup) {
             ret.push('WITHIN GROUP (');
             visitOrderBy(m, [v.withinGroup]);
+            ret.push(') ');
+        }
+        if (v.filter) {
+            ret.push('filter (where ');
+            m.expr(v.filter);
             ret.push(') ');
         }
         if (v.over) {

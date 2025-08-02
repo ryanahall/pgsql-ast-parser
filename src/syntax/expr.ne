@@ -202,8 +202,8 @@ expr_call -> expr_fn_name
                 expr_list_raw:?
                 select_order_by:?
             rparen
-            (kw_filter lparen %kw_where expr rparen {% get(3) %}):?
             expr_call_within_group:?
+            (kw_filter lparen %kw_where expr rparen {% get(3) %}):?
             expr_call_over:?
             {% x => track(x, {
                 type: 'call',
