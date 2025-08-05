@@ -1595,6 +1595,14 @@ line`,
             args: [numeric(0.5)],
             withinGroup: { by: ref('a') }
         });
+
+        checkTreeExpr(`PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY a) FILTER (where val)`, {
+            type: 'call',
+            function: { name: 'percentile_disc' },
+            args: [numeric(0.5)],
+            withinGroup: { by: ref('a') },
+            filter: ref('val'),
+        });
     })
 
 
